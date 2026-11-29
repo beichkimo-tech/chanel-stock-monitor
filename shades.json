@@ -1,78 +1,22 @@
+
 [
-  {
-    "code": "40",
-    "name": "LIGHT ROSE"
-  },
-  {
-    "code": "47",
-    "name": "DARING RED"
-  },
-  {
-    "code": "69",
-    "name": "TENDER BEIGE"
-  },
-  {
-    "code": "104",
-    "name": "BRIGHT RASPBERRY"
-  },
-  {
-    "code": "112",
-    "name": "CHIC ROSEWOOD"
-  },
-  {
-    "code": "154",
-    "name": "INTENSE CARAMEL"
-  },
-  {
-    "code": "174",
-    "name": "ENDLESS PINK"
-  },
-  {
-    "code": "176",
-    "name": "BURNING RED"
-  },
-  {
-    "code": "182",
-    "name": "LIGHT BROWN"
-  },
-  {
-    "code": "186",
-    "name": "PINK NUDE"
-  },
-  {
-    "code": "188",
-    "name": "CARAMEL BEIGE"
-  },
-  {
-    "code": "192",
-    "name": "CORAL PINK"
-  },
-  {
-    "code": "194",
-    "name": "INTENSE NUDE"
-  },
-  {
-    "code": "196",
-    "name": "RED BROWN"
-  },
-  {
-    "code": "152",
-    "name": "SHAKE"
-  },
-  {
-    "code": "144",
-    "name": "MOVE"
-  },
-  {
-    "code": "148",
-    "name": "FEEL"
-  },
-  {
-    "code": "156",
-    "name": "DANCE"
-  },
-  {
-    "code": "160",
-    "name": "TWIST"
-  }
+  {"code":"40","name":"玫瑰拿鐵"},
+  {"code":"47","name":"伯爵紅茶"},
+  {"code":"49","name":"紅茶拿鐵"},
+  {"code":"54","name":"蜜柚紅茶"},
+  {"code":"57","name":"焦糖奶茶"},
+  {"code":"172","name":"豆沙牛奶"},
+  {"code":"174","name":"草莓慕斯"},
+  {"code":"176","name":"深焙烏龍"},
+  {"code":"182","name":"冰滴咖啡"},
+  {"code":"186","name":"杏桃裸粉"},
+  {"code":"188","name":"焦糖慕斯"},
+  {"code":"192","name":"蜜橙珊瑚"},
+  {"code":"194","name":"紫藕豆沙"},
+  {"code":"196","name":"西柚磚紅"},
+  {"code":"152","name":"暖焙楓糖"},
+  {"code":"144","name":"熟成杏橘"},
+  {"code":"148","name":"蜜桃奶酪"},
+  {"code":"156","name":"絲絨野莓"},
+  {"code":"160","name":"玫瑰可可"}
 ]
