@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: chanel-19-shade-stock-monitor
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    autoDeploy: true
