@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111">
+<title>CHANEL｜19 色號庫存監控</title>
+<style>
+:root{--ink:#171717;--muted:#777;--line:#e9e6e2;--paper:#faf9f7;--red:#9b2335;--green:#23734d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif}
+header{background:#111;color:#fff;padding:26px 20px 24px;text-align:center}
+.brand{font:600 23px Georgia,serif;letter-spacing:.25em}.sub{font-size:11px;letter-spacing:.2em;color:#c8c8c8;margin-top:8px}
+main{max-width:920px;margin:0 auto;padding:26px 18px 56px}
+.hero{text-align:center;margin-bottom:22px}.hero h1{font:500 22px Georgia,"Noto Sans TC",serif;letter-spacing:.04em;margin:5px 0 8px}
+.meta{font-size:12px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.stat{background:white;border:1px solid var(--line);padding:14px;border-radius:3px;text-align:center}
+.num{font:26px Georgia,serif}.label{font-size:11px;color:var(--muted);margin-top:3px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 14px;flex-wrap:wrap}
+button{border:0;background:#111;color:#fff;padding:12px 18px;font-size:12px;letter-spacing:.06em;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.updated{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.shade{background:#fff;border:1px solid var(--line);padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:67px}
+.left{display:flex;align-items:center;gap:12px}.code{font:20px Georgia,serif;min-width:38px}.name{font-size:13px}.state{font-size:11px;white-space:nowrap;padding:6px 9px;border-radius:2px;background:#f1efec;color:#666}
+.state.in_stock{background:#e9f3ed;color:var(--green)}.state.out_of_stock{background:#f8e9eb;color:var(--red)}
+.note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:18px}
+.error{background:#fff4e5;border:1px solid #f0d5a8;padding:12px;font-size:12px;margin:12px 0;display:none}
+footer{text-align:center;font-size:10px;color:#999;margin-top:35px;line-height:1.8}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px 6px}.num{font-size:23px}main{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand">CHANEL</div><div class="sub">BEAUTY · STOCK MONITOR</div></header>
+<main>
+<section class="hero"><h1>超炫耀持色唇萃</h1><div class="meta">LE ROUGE DUO ULTRA TENUE　／　175194　／　NT$1,700</div></section>
+<div class="stats">
+ <div class="stat"><div class="num" id="available">—</div><div class="label">有貨</div></div>
+ <div class="stat"><div class="num" id="soldout">—</div><div class="label">缺貨</div></div>
+ <div class="stat"><div class="num" id="unknown">19</div><div class="label">待確認</div></div>
+</div>
+<div class="toolbar"><button id="refresh">重新查詢官網庫存</button><div class="updated" id="updated">尚未查詢</div></div>
+<div class="error" id="error"></div>
+<div class="grid" id="grid"></div>
+<div class="note">狀態說明：有貨＝官網加入購物車按鈕可用；缺貨＝官網明確顯示缺貨／售罄；待確認＝官網未提供可驗證訊號或查詢受阻。此工具不會代替使用者下單。建議手動刷新至少間隔 15 秒。</div>
+<footer>資料來源：CHANEL 台灣官方網站。庫存可能隨時變動，實際可購買狀態以官網結帳頁為準。<br><a href="https://www.chanel.com/tw/makeup/p/175194/le-rouge-duo-ultra-tenue-ultrawear-liquid-lip-colour/" target="_blank" rel="noreferrer">前往 CHANEL 官方商品頁</a></footer>
+</main>
+<script>
+const shades = [
+["40","LIGHT ROSE"],["47","DARING RED"],["69","TENDER BEIGE"],["104","BRIGHT RASPBERRY"],["112","CHIC ROSEWOOD"],
+["154","INTENSE CARAMEL"],["174","ENDLESS PINK"],["176","BURNING RED"],["182","LIGHT BROWN"],["186","PINK NUDE"],
+["188","CARAMEL BEIGE"],["192","CORAL PINK"],["194","INTENSE NUDE"],["196","RED BROWN"],["152","SHAKE"],
+["144","MOVE"],["148","FEEL"],["156","DANCE"],["160","TWIST"]
+];
+const grid=document.querySelector("#grid");
+function draw(items){grid.innerHTML="";items.forEach(s=>{const el=document.createElement("div");el.className="shade";const left=document.createElement("div");left.className="left";const code=document.createElement("div");code.className="code";code.textContent=s.code;const name=document.createElement("div");name.className="name";name.textContent=s.name;left.append(code,name);const state=document.createElement("div");state.className="state "+(s.status||"");state.textContent=({in_stock:"有貨",out_of_stock:"缺貨",unknown:"待確認"})[s.status||"unknown"];el.append(left,state);grid.append(el);});}
+draw(shades.map(([code,name])=>({code,name,status:"unknown"})));
+async function refresh(){
+ const btn=document.querySelector("#refresh"),err=document.querySelector("#error");
+ btn.disabled=true;btn.textContent="正在查詢官網…";err.style.display="none";
+ try{
+  const r=await fetch("/api/stock",{cache:"no-store"});const data=await r.json();
+  if(!r.ok)throw new Error(data.error||"查詢失敗");
+  draw(data.results);
+  const count=s=>data.results.filter(x=>x.status===s).length;
+  document.querySelector("#available").textContent=count("in_stock");
+  document.querySelector("#soldout").textContent=count("out_of_stock");
+  document.querySelector("#unknown").textContent=count("unknown");
+  document.querySelector("#updated").textContent="最後查詢："+new Date(data.checkedAt).toLocaleString("zh-TW");
+ }catch(e){err.textContent=e.message;err.style.display="block";document.querySelector("#updated").textContent="查詢未完成，保留待確認狀態";}
+ finally{btn.disabled=false;btn.textContent="重新查詢官網庫存";}
+}
+document.querySelector("#refresh").addEventListener("click",refresh);
+</script>
+</body></html>
